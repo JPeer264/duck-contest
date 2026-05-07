@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: system-ui; max-width: 500px; margin: 50px auto; padding: 20px; }
+    .card { background: #f5f5f5; padding: 24px; border-radius: 12px; margin: 16px 0; }
+    input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; width: 100px; }
+    button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; margin: 8px 4px 8px 0; }
+    .primary { background: #667eea; color: white; }
+    .danger { background: #dc3545; color: white; }
+    #result { padding: 16px; margin-top: 16px; border-radius: 8px; background: #e8e8e8; white-space: pre-wrap; }
+    #count { font-size: 24px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🦆 Duck Contest Admin</h1>
+  <div class="card">
+    <p>Total entries: <span id="count">Loading...</span></p>
+  </div>
+  <div class="card">
+    <h3>Pick Winners</h3>
+    <p>Enter the correct number of ducks:</p>
+    <input type="number" id="correctCount" min="0" value="0">
+    <br><br>
+    <button class="primary" onclick="pickWinners()">Pick Winners & Send Emails</button>
+    <p><small>This will select 2 random winners from correct guesses, email them, and delete all data.</small></p>
+  </div>
+  <div class="card">
+    <h3>Reset Rate Limits</h3>
+    <button onclick="resetAttempts()">Reset All IP Attempts</button>
+    <p><small>Allows blocked IPs to submit again (keeps entries).</small></p>
+  </div>
+  <div class="card">
+    <h3>Clear All Data</h3>
+    <button class="danger" onclick="clearAll()">Delete All Entries</button>
+  </div>
+  <div id="result"></div>
+  <script>
+    async function loadCount() {
+      const res = await fetch('/api/admin/count');
+      const data = await res.json();
+      document.getElementById('count').textContent = data.count;
+    }
+    loadCount();
+
+    async function pickWinners() {
+      if (!confirm('This will pick winners, send emails, and DELETE ALL DATA. Continue?')) return;
+      const correctCount = parseInt(document.getElementById('correctCount').value);
+      const res = await fetch('/api/admin/pick-winners', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ correctCount })
+      });
+      const data = await res.json();
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      loadCount();
+    }
+
+    async function clearAll() {
+      if (!confirm('Delete ALL entries? This cannot be undone.')) return;
+      const res = await fetch('/api/admin/clear', { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      loadCount();
+    }
+
+    async function resetAttempts() {
+      const res = await fetch('/api/admin/reset-attempts', { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

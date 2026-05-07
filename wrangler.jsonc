@@ -1,0 +1,17 @@
+{
+  "name": "duck-contest",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-01-01",
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CONTEST", "class_name": "ContestDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_classes": ["ContestDO"] }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@jpeer.at"] }],
+  "secrets": {
+    "required": ["ADMIN_SECRET"]
+  }
+}

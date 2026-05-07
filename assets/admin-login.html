@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <style>
+    body { font-family: system-ui; max-width: 300px; margin: 100px auto; padding: 20px; }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; }
+    input { border: 2px solid #ddd; }
+    button { background: #333; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Admin Login</h2>
+  <form method="POST">
+    <input type="password" name="secret" placeholder="Admin Secret" required>
+    <button type="submit">Login</button>
+  </form>
+</body>
+</html>
